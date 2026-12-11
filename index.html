@@ -42,7 +42,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
     }
 
     .sidebar { display: none; }
@@ -77,16 +77,16 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
 
     .nav-item {
       border: none; background: transparent; color: var(--text-muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 6px 4px; border-radius: 12px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 2px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
     }
-    .nav-item .nav-icon { font-size: 1.25rem; line-height: 1; }
+    .nav-item .nav-icon { font-size: 1.2rem; line-height: 1; }
     .nav-item.active { color: var(--primary); background: var(--primary-soft); }
 
     .main-wrap { max-width: 1120px; margin: 0 auto; padding: 16px; }
@@ -140,10 +140,7 @@
       padding: 5px 10px; border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
     }
 
-    /* Search & Big-Bank Controls */
-    .search-bar-row {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
-    }
+    .search-bar-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .search-input {
       flex: 1; min-width: 200px; border: 1px solid var(--border); background: var(--surface);
       border-radius: 12px; padding: 9px 14px; font-size: 0.9rem; outline: none;
@@ -182,13 +179,17 @@
       display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
       background: var(--surface-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
     }
-    .ko-word { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .topic-tag.grammar { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .ko-word { font-size: 1.45rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
     .roman-text { font-size: 0.84rem; color: var(--primary); font-weight: 700; margin-top: 2px; }
     .zh-meaning { font-size: 1.05rem; font-weight: 700; color: #1e293b; margin-top: 6px; }
 
     .hint-box {
       background: var(--warning-soft); border: 1px solid #fde68a; color: #92400e;
       padding: 7px 11px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+    }
+    .hint-box.grammar-note {
+      background: #f5f3ff; border-color: #ddd6fe; color: #4c1d95;
     }
 
     .example-box {
@@ -220,6 +221,47 @@
       padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
     }
 
+    /* Writing Studio Styles */
+    .writing-subtabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .writing-box {
+      border: 1px solid var(--border); background: var(--surface-2); border-radius: 14px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .ko-textarea {
+      width: 100%; min-height: 110px; border: 2px solid var(--border); border-radius: 12px;
+      padding: 12px; font-size: 1rem; font-family: inherit; line-height: 1.6; resize: vertical;
+      background: #fff; outline: none; margin-top: 8px;
+    }
+    .ko-textarea:focus { border-color: var(--primary); }
+    .ko-input {
+      width: 100%; border: 2px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.96rem; font-family: inherit; background: #fff; outline: none; margin-top: 6px;
+    }
+    .ko-input:focus { border-color: var(--primary); }
+
+    .helper-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .helper-chip {
+      border: 1px solid #cbd5e1; background: #fff; color: #334155;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .helper-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    .model-reveal {
+      margin-top: 12px; padding: 14px; border-radius: 12px;
+      background: var(--success-soft); border: 1px solid #a7f3d0;
+    }
+
+    .linter-banner {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+    }
+    .linter-warn { background: var(--warning-soft); border: 1px solid #fde68a; color: #92400e; }
+    .linter-ok { background: var(--success-soft); border: 1px solid #a7f3d0; color: #065f46; }
+
+    /* Hangul Builder */
     .syllable-stage {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: linear-gradient(135deg, #eef2ff, #f0f9ff);
@@ -269,16 +311,17 @@
     }
 
     .btn-primary {
-      border: none; background: var(--primary); color: #fff; padding: 11px 18px;
-      border-radius: 12px; font-size: 0.92rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; background: var(--primary); color: #fff; padding: 10px 16px;
+      border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-secondary {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 9px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      padding: 9px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
     .modal-backdrop {
@@ -319,12 +362,13 @@
         <div class="brand-badge">한</div>
         <div>
           <div>Hangul Lab</div>
-          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">總題庫：<span id="sideTotalBank">0</span> 題</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">詞彙＋文法＋寫作全能版</div>
         </div>
       </div>
 
       <nav class="side-nav">
-        <button class="side-nav-btn active" data-tab="learn" onclick="switchTab('learn')"><span>🗺️</span> 闖關單字庫</button>
+        <button class="side-nav-btn active" data-tab="learn" onclick="switchTab('learn')"><span>🗺️</span> 單字與文法庫</button>
+        <button class="side-nav-btn" data-tab="writing" onclick="switchTab('writing')"><span>✍️</span> 韓文寫作特訓</button>
         <button class="side-nav-btn" data-tab="builder" onclick="switchTab('builder')"><span>🧱</span> 韓文積木拼字</button>
         <button class="side-nav-btn" data-tab="match" onclick="switchTab('match')"><span>🃏</span> 單字消消樂</button>
         <button class="side-nav-btn" data-tab="quiz" onclick="switchTab('quiz')"><span>📝</span> 隨堂能力測驗</button>
@@ -359,8 +403,8 @@
       <section class="top-dashboard">
         <div class="level-tabs" id="levelTabs">
           <button class="lvl-btn active" data-lvl="1" onclick="setLevel(1)">Lv.1 零基礎入門</button>
-          <button class="lvl-btn" data-lvl="2" onclick="setLevel(2)">Lv.2 基礎會話</button>
-          <button class="lvl-btn" data-lvl="3" onclick="setLevel(3)">Lv.3 韓劇進階</button>
+          <button class="lvl-btn" data-lvl="2" onclick="setLevel(2)">Lv.2 中級文法詞彙</button>
+          <button class="lvl-btn" data-lvl="3" onclick="setLevel(3)">Lv.3 高級寫作與韓劇</button>
         </div>
 
         <div class="stats-row">
@@ -370,10 +414,10 @@
         </div>
       </section>
 
-      <!-- TAB 1: LEARN -->
+      <!-- TAB 1: LEARN (VOCAB + GRAMMAR) -->
       <section id="tab-learn">
         <div class="search-bar-row">
-          <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋韓文、中文意思或諧音..." oninput="renderLearnTab()" />
+          <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋韓文單字、文法語尾（如 編이다 / 바람에）或中文..." oninput="renderLearnTab()" />
           <button class="toggle-btn" id="unmasteredToggle" onclick="toggleUnmasteredOnly()">📌 只看未學會</button>
           <button class="toggle-btn" id="random10Toggle" onclick="toggleRandom10()">🎲 隨機抽 10 題特訓</button>
         </div>
@@ -382,14 +426,35 @@
           <div class="topic-pills" id="topicPills"></div>
           <div class="toggles">
             <button class="toggle-btn" id="speedToggle" onclick="toggleSpeed()">⚡ 語速: 1.0x</button>
-            <button class="toggle-btn on" id="hintToggle" onclick="toggleHints()">💡 諧音提示: 開</button>
+            <button class="toggle-btn on" id="hintToggle" onclick="toggleHints()">💡 解析提示: 開</button>
             <button class="toggle-btn" id="blindToggle" onclick="toggleBlind()">🎧 盲聽模式: 關</button>
           </div>
         </div>
         <div class="cards-grid" id="cardsGrid"></div>
       </section>
 
-      <!-- TAB 2: HANGUL BUILDER -->
+      <!-- TAB 2: WRITING STUDIO -->
+      <section id="tab-writing" class="hidden">
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0; font-size:1.2rem;">✍️ 韓文寫作特訓室（造句・TOPIK 填空・短文寫作）</h2>
+              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-muted);">內建韓文高頻語尾快捷鍵盤、語音朗讀檢驗、TOPIK 稿紙字數統計與書面體自動體檢！</p>
+            </div>
+          </div>
+
+          <div class="writing-subtabs">
+            <button class="topic-pill active" data-wmode="sentences" onclick="switchWritingMode('sentences')">📝 文法造句與中翻韓</button>
+            <button class="topic-pill" data-wmode="fill" onclick="switchWritingMode('fill')">📄 TOPIK 51/52 填空寫作</button>
+            <button class="topic-pill" data-wmode="essay" onclick="switchWritingMode('essay')">📖 短文與議論文（字數統計）</button>
+            <button class="topic-pill" data-wmode="templates" onclick="switchWritingMode('templates')">📚 寫作萬用高分模板</button>
+          </div>
+
+          <div id="writingBody"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HANGUL BUILDER -->
       <section id="tab-builder" class="hidden">
         <div class="panel-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
@@ -426,13 +491,13 @@
         </div>
       </section>
 
-      <!-- TAB 3: MEMORY MATCH -->
+      <!-- TAB 4: MEMORY MATCH -->
       <section id="tab-match" class="hidden">
         <div class="panel-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
             <div>
-              <h2 style="margin:0; font-size:1.15rem;">🃏 單字配對消消樂（目前難度：Lv.<span id="matchLvlLabel">1</span>）</h2>
-              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-muted);">每次重新洗牌都會從大題庫隨機抽選不同組合，完成獲得 +30 XP！</p>
+              <h2 style="margin:0; font-size:1.15rem;">🃏 單字與文法配對消消樂（難度：Lv.<span id="matchLvlLabel">1</span>）</h2>
+              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-muted);">每次重新洗牌都會隨機抽選不同組合，完成獲得 +30 XP！</p>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <div class="stat-chip">⏱️ <span id="matchTimer">0</span>s</div>
@@ -444,7 +509,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: QUIZ -->
+      <!-- TAB 5: QUIZ -->
       <section id="tab-quiz" class="hidden">
         <div class="panel-card" id="quizContainer"></div>
       </section>
@@ -454,7 +519,8 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="learn" onclick="switchTab('learn')"><span class="nav-icon">🗺️</span><span>闖關學習</span></button>
+    <button class="nav-item active" data-tab="learn" onclick="switchTab('learn')"><span class="nav-icon">🗺️</span><span>字彙文法</span></button>
+    <button class="nav-item" data-tab="writing" onclick="switchTab('writing')"><span class="nav-icon">✍️</span><span>寫作特訓</span></button>
     <button class="nav-item" data-tab="builder" onclick="switchTab('builder')"><span class="nav-icon">🧱</span><span>積木拼字</span></button>
     <button class="nav-item" data-tab="match" onclick="switchTab('match')"><span class="nav-icon">🃏</span><span>消消樂</span></button>
     <button class="nav-item" data-tab="quiz" onclick="switchTab('quiz')"><span class="nav-icon">📝</span><span>隨堂測驗</span></button>
@@ -479,7 +545,7 @@
         <button class="close-btn" onclick="closeModal('syncModal')">✕</button>
       </div>
       <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-        網站託管在雲端，關機也不會消失，且每次操作都會<strong>自動保存在目前裝置的瀏覽器</strong>中（兩人手機各自獨立互不干擾）。若想把電腦進度同步到手機，可複製下方存檔碼：
+        每次操作與寫作草稿都會<strong>自動保存在目前裝置的瀏覽器</strong>中（兩人手機各自獨立互不干擾）。若想把電腦進度同步到手機，可複製下方存檔碼：
       </p>
       <div style="font-weight:700; font-size:0.85rem;">📤 你的目前進度存檔碼：</div>
       <textarea id="exportCodeBox" class="code-box" readonly></textarea>
@@ -522,21 +588,17 @@
 
   <script>
     // ================= 1. LOAD EXTERNAL QUESTION BANK =================
-    const BANK = window.HANGUL_DATA || {
-      words: [
-        { id: "1-1", lvl: 1, topic: "提示", ko: "words.js 尚未建立", roman: "check words.js", zh: "請確認 GitHub 上有建立 words.js 檔案", hint: "建立 words.js 後重新整理即可載入完整大題庫", exKo: "안녕하세요!", exZh: "你好！" }
-      ],
-      puzzles: { 1: [], 2: [], 3: [] }
-    };
-    const WORDS = BANK.words;
-    const SENTENCE_PUZZLES = BANK.puzzles;
+    const BANK = window.HANGUL_DATA || { words: [], puzzles: { 1: [], 2: [], 3: [] }, writings: { sentences: [], fillBlanks: [], essays: [], templates: [] } };
+    const WORDS = BANK.words || [];
+    const SENTENCE_PUZZLES = BANK.puzzles || { 1: [], 2: [], 3: [] };
+    const WRITINGS = BANK.writings || { sentences: [], fillBlanks: [], essays: [], templates: [] };
 
     const PLACEMENT_QUESTIONS = [
       { q: "1/5 「안녕하세요」是什麼意思？", options: ["你好", "謝謝", "再見", "對不起"], ans: 0 },
       { q: "2/5 在咖啡廳想點「請給我這個」，韓文怎麼說？", options: ["얼마예요?", "이거 주세요", "맛있어요", "잘 지냈어요"], ans: 1 },
-      { q: "3/5 句子「시간이 (____) 못 갔어요（因為沒時間沒去成）」括號內應填入？", options: ["없어서", "있지만", "먹으러", "가니까"], ans: 0 },
-      { q: "4/5 韓劇常聽到的「알잖아요」帶有什麼語氣？", options: ["命令對方快點做", "你明明就知道嘛（提醒/撒嬌）", "完全不知道", "第一次聽說"], ans: 1 },
-      { q: "5/5 韓國流行語「눈치가 빠르다」形容一個人怎麼樣？", options: ["走路很快", "很有眼力見、察言觀色很敏銳", "眼睛很大", "很容易生氣"], ans: 1 }
+      { q: "3/5 文法「맛이 좋을 (____) 가격도 저렴하다（不僅好吃而且價格實惠）」應填入？", options: ["뿐만 아니라", "바람에", "탓에", "대신에"], ans: 0 },
+      { q: "4/5 寫作句型「누구나 실수를 하기 (____)（任誰都難免會犯錯）」應填入？", options: ["마련이다", "바람에", "중이다", "척하다"], ans: 0 },
+      { q: "5/5 TOPIK 52/54 書面議論文的句子結尾應該使用哪種語體？", options: ["書面基本階 (-ㄴ다/는다/이다)", "口語敬語 (-아/어요)", "半語疑問 (-니?)", "命令語尾 (-세요)"], ans: 0 }
     ];
 
     const CHO_LIST = [
@@ -582,11 +644,13 @@
     };
 
     // ================= 2. APP STATE & AUTO-SAVE =================
-    const STORAGE_KEY = "hangul_lab_state_v2";
+    const STORAGE_KEY = "hangul_lab_state_v3";
     let state = {
       level: 1,
       xp: 0,
       mastered: [],
+      writingDrafts: {},
+      writingCompleted: [],
       showHints: true,
       blindMode: false,
       slowRate: false,
@@ -595,6 +659,7 @@
     };
 
     let currentTab = "learn";
+    let writingMode = "sentences";
     let selectedTopic = "全部";
     let unmasteredOnly = false;
     let random10Ids = null;
@@ -602,7 +667,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hangul_lab_state_v1");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hangul_lab_state_v2") || localStorage.getItem("hangul_lab_state_v1");
         if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch (e) {}
     }
@@ -616,6 +681,10 @@
 
     // ================= 3. AUDIO & TONES =================
     function speakKo(text) {
+      if (!text || !text.trim()) {
+        showToast("⚠️ 請先輸入韓文內容再播放朗讀");
+        return;
+      }
       if (!("speechSynthesis" in window)) {
         showToast("⚠️ 目前瀏覽器不支援語音，請改用 Safari 或 Chrome");
         return;
@@ -628,6 +697,11 @@
       const koVoice = voices.find(v => v.lang.includes("ko"));
       if (koVoice) utter.voice = koVoice;
       window.speechSynthesis.speak(utter);
+    }
+
+    function speakWordField(id, field) {
+      const w = WORDS.find(x => x.id === id);
+      if (w && w[field]) speakKo(w[field]);
     }
 
     function playTone(type) {
@@ -656,12 +730,13 @@
     // ================= 4. NAVIGATION & CONTROLS =================
     function switchTab(tab) {
       currentTab = tab;
-      ["learn", "builder", "match", "quiz"].forEach(t => {
+      ["learn", "writing", "builder", "match", "quiz"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll("[data-tab]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
+      if (tab === "writing") renderWritingStudio();
       if (tab === "match") initMatchGame();
       if (tab === "quiz") startQuizSession();
     }
@@ -707,7 +782,7 @@
       } else {
         const pool = WORDS.filter(w => w.lvl === state.level);
         random10Ids = [...pool].sort(() => Math.random() - 0.5).slice(0, 10).map(w => w.id);
-        showToast("🎲 已隨機抽出 10 題特訓！再按一次可返回完整列表");
+        showToast("🎲 已隨機抽出 10 題特訓！再按一次返回完整列表");
       }
       renderLearnTab();
     }
@@ -716,7 +791,6 @@
       document.querySelectorAll("#levelTabs .lvl-btn").forEach(b => {
         b.classList.toggle("active", Number(b.dataset.lvl) === state.level);
       });
-      document.getElementById("sideTotalBank").textContent = WORDS.length;
       document.getElementById("xpCount").textContent = state.xp;
       const lvlWords = WORDS.filter(w => w.lvl === state.level);
       const doneInLvl = lvlWords.filter(w => state.mastered.includes(w.id)).length;
@@ -730,7 +804,7 @@
       document.getElementById("speedToggle2").classList.toggle("on", state.slowRate);
 
       const hintBtn = document.getElementById("hintToggle");
-      hintBtn.textContent = state.showHints ? "💡 諧音提示: 開" : "💡 諧音提示: 關";
+      hintBtn.textContent = state.showHints ? "💡 解析提示: 開" : "💡 解析提示: 關";
       hintBtn.classList.toggle("on", state.showHints);
 
       const blindBtn = document.getElementById("blindToggle");
@@ -773,32 +847,33 @@
 
       const grid = document.getElementById("cardsGrid");
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">目前篩選條件下沒有符合的單字（試試清除搜尋關鍵字或切換「全部」分類）</div>`;
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">目前篩選條件下沒有符合的項目</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(w => {
         const isDone = state.mastered.includes(w.id);
         const blurClass = state.blindMode ? "blind-blur" : "";
+        const isGrammar = w.topic.includes("文法");
         return `
           <div class="word-card ${isDone ? "mastered" : ""}">
             <div>
               <div class="word-top">
                 <div onclick="this.querySelectorAll('.blind-blur').forEach(el=>el.classList.toggle('revealed'))">
-                  <span class="topic-tag">${w.topic}</span>
+                  <span class="topic-tag ${isGrammar ? "grammar" : ""}">${w.topic}</span>
                   <div class="ko-word ${blurClass}">${w.ko}</div>
                   <div class="roman-text ${blurClass}">${w.roman}</div>
                   <div class="zh-meaning">${w.zh}</div>
                 </div>
-                <button class="audio-btn" title="聽單字發音" onclick="speakKo('${w.ko.replace(/'/g, "\\'")}')">🔊</button>
+                <button class="audio-btn" title="聽發音" onclick="speakWordField('${w.id}', 'ko')">🔊</button>
               </div>
 
-              ${state.showHints ? `<div class="hint-box" style="margin-top:10px;">${w.hint}</div>` : ""}
+              ${state.showHints ? `<div class="hint-box ${isGrammar ? "grammar-note" : ""}" style="margin-top:10px;">${w.hint}</div>` : ""}
 
               <div class="example-box" style="margin-top:10px;">
                 <div class="example-ko">
                   <span class="${blurClass}" onclick="this.classList.toggle('revealed')">${w.exKo}</span>
-                  <button class="audio-btn small" title="聽例句發音" onclick="speakKo('${w.exKo.replace(/'/g, "\\'")}')">🔊</button>
+                  <button class="audio-btn small" title="聽例句發音" onclick="speakWordField('${w.id}', 'exKo')">🔊</button>
                 </div>
                 <div class="example-zh">${w.exZh}</div>
               </div>
@@ -814,11 +889,7 @@
       }).join("");
     }
 
-    function selectTopic(t) {
-      selectedTopic = t;
-      random10Ids = null;
-      renderLearnTab();
-    }
+    function selectTopic(t) { selectedTopic = t; random10Ids = null; renderLearnTab(); }
 
     function toggleMaster(id) {
       const idx = state.mastered.indexOf(id);
@@ -826,7 +897,7 @@
         state.mastered.push(id);
         state.xp += 10;
         playTone("ok");
-        showToast("🎉 學會新單字！+10 XP");
+        showToast("🎉 學會新項目！+10 XP");
       } else {
         state.mastered.splice(idx, 1);
         state.xp = Math.max(0, state.xp - 10);
@@ -835,7 +906,256 @@
       renderLearnTab();
     }
 
-    // ================= 6. HANGUL BUILDER =================
+    // ================= 6. WRITING STUDIO =================
+    function switchWritingMode(mode) {
+      writingMode = mode;
+      document.querySelectorAll("[data-wmode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.wmode === mode);
+      });
+      renderWritingStudio();
+    }
+
+    function insertTextAtCursor(elId, snippet) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const start = el.selectionStart || el.value.length;
+      const end = el.selectionEnd || el.value.length;
+      el.value = el.value.substring(0, start) + snippet + el.value.substring(end);
+      el.focus();
+      el.selectionStart = el.selectionEnd = start + snippet.length;
+      el.dispatchEvent(new Event("input"));
+    }
+
+    function saveDraft(key, val) {
+      state.writingDrafts[key] = val;
+      saveState();
+    }
+
+    function completeWritingTask(taskId, xpReward) {
+      if (!state.writingCompleted.includes(taskId)) {
+        state.writingCompleted.push(taskId);
+        state.xp += xpReward;
+        playTone("ok");
+        saveState();
+        showToast(`✍️ 完成寫作練習！獲得 +${xpReward} XP`);
+      } else {
+        showToast("✅ 此題已完成過練習！");
+      }
+    }
+
+    function renderWritingStudio() {
+      const body = document.getElementById("writingBody");
+
+      if (writingMode === "sentences") {
+        const list = WRITINGS.sentences || [];
+        body.innerHTML = list.map((item, idx) => {
+          const draft = state.writingDrafts[item.id] || "";
+          const isDone = state.writingCompleted.includes(item.id);
+          return `
+            <div class="writing-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="topic-tag grammar">Lv.${item.lvl} 目標文法：${item.grammar}</span>
+                ${isDone ? `<span class="save-badge">✅ 已完成 (+20 XP)</span>` : ""}
+              </div>
+              <div style="font-size:1.05rem; font-weight:800; margin:6px 0;">題目 ${idx + 1}：${item.promptZh}</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">
+                提示詞彙：${item.vocabHints.join(" ｜ ")}
+              </div>
+
+              <div class="helper-chips">
+                <span style="font-size:0.76rem; color:var(--text-muted); align-self:center;">快捷插入：</span>
+                ${["은/는", "이/가", "을/를", "에", "에서", "뿐만 아니라", "기 때문에", "는 편이다", "는 바람에", "는 반면에", "기 마련이다", "바람직하다", "는다.", "입니다."].map(tok =>
+                  `<button class="helper-chip" onclick="insertTextAtCursor('ws-input-${item.id}', '${tok}')">${tok}</button>`
+                ).join("")}
+              </div>
+
+              <textarea id="ws-input-${item.id}" class="ko-textarea" placeholder="請在此輸入你的韓文造句..." oninput="saveDraft('${item.id}', this.value)">${draft}</textarea>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <button class="btn-secondary" onclick="speakKo(document.getElementById('ws-input-${item.id}').value)">🔊 朗讀我寫的句子</button>
+                <button class="btn-primary" onclick="document.getElementById('ws-ans-${item.id}').classList.remove('hidden'); completeWritingTask('${item.id}', 20);">👀 對照高分範文與解析</button>
+              </div>
+
+              <div id="ws-ans-${item.id}" class="model-reveal hidden">
+                <div style="font-weight:800; color:#065f46; margin-bottom:6px;">✨ 母語者標準範文：</div>
+                ${item.models.map((m, mIdx) => `
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; padding:8px 12px; border-radius:10px; margin-bottom:6px; font-weight:700;">
+                    <span>${mIdx === 0 ? "📖 書面體：" : "💬 敬語體："}${m}</span>
+                    <button class="audio-btn small" onclick="speakKo('${m.replace(/'/g, "\\'")}')">🔊</button>
+                  </div>
+                `).join("")}
+                <div style="font-size:0.84rem; color:#065f46; margin-top:6px;">💡 <strong>文法寫作要點：</strong>${item.explanation}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      else if (writingMode === "fill") {
+        const list = WRITINGS.fillBlanks || [];
+        body.innerHTML = list.map(item => {
+          const dA = state.writingDrafts[item.id + "_a"] || "";
+          const dB = state.writingDrafts[item.id + "_b"] || "";
+          return `
+            <div class="writing-box">
+              <span class="topic-tag grammar">Lv.${item.lvl} 語境填空寫作</span>
+              <h3 style="margin:6px 0 10px; font-size:1.05rem;">${item.title}</h3>
+              <div style="background:#fff; padding:14px; border-radius:12px; border:1px solid var(--border); font-size:0.96rem; line-height:1.8; font-weight:600;">
+                ${item.contextBefore}
+              </div>
+
+              <div style="margin-top:12px;">
+                <label style="font-size:0.84rem; font-weight:800;">${item.blankALabel}：</label>
+                <input type="text" id="wf-a-${item.id}" class="ko-input" value="${dA}" placeholder="輸入 ㉠ 的韓文內容..." oninput="saveDraft('${item.id}_a', this.value)" />
+              </div>
+              <div style="margin-top:10px;">
+                <label style="font-size:0.84rem; font-weight:800;">${item.blankBLabel}：</label>
+                <input type="text" id="wf-b-${item.id}" class="ko-input" value="${dB}" placeholder="輸入 ㉡ 的韓文內容..." oninput="saveDraft('${item.id}_b', this.value)" />
+              </div>
+
+              <div style="margin-top:12px;">
+                <button class="btn-primary" onclick="document.getElementById('wf-ans-${item.id}').classList.remove('hidden'); completeWritingTask('${item.id}', 25);">✅ 核對參考答案與語體解析</button>
+              </div>
+
+              <div id="wf-ans-${item.id}" class="model-reveal hidden">
+                <div style="font-weight:800; color:#065f46; margin-bottom:6px;">🎯 官方標準參考答案：</div>
+                <div style="background:#fff; padding:10px 12px; border-radius:10px; margin-bottom:8px; font-size:0.9rem;">
+                  <div><strong>( ㉠ ) 最佳答案：</strong>${item.ansA} <span style="color:var(--text-muted); font-size:0.82rem;">（亦可寫：${item.altA.join(" / ")}）</span></div>
+                  <div style="margin-top:4px;"><strong>( ㉡ ) 最佳答案：</strong>${item.ansB} <span style="color:var(--text-muted); font-size:0.82rem;">（亦可寫：${item.altB.join(" / ")}）</span></div>
+                </div>
+                <div style="font-size:0.84rem; color:#065f46;">💡 <strong>得分關鍵：</strong>${item.explanation}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      else if (writingMode === "essay") {
+        const list = WRITINGS.essays || [];
+        body.innerHTML = list.map(item => {
+          const draft = state.writingDrafts[item.id] || "";
+          return `
+            <div class="writing-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="topic-tag grammar">Lv.${item.lvl} 目標字數：${item.targetMin}～${item.targetMax} 字</span>
+                <span style="font-size:0.78rem; color:var(--primary); font-weight:700;">💾 草稿自動保存中</span>
+              </div>
+              <h3 style="margin:6px 0; font-size:1.08rem;">${item.title}</h3>
+              <div style="font-size:0.82rem; color:#92400e; background:var(--warning-soft); padding:6px 10px; border-radius:8px; margin-bottom:8px; font-weight:600;">
+                ⚠️ 語體提醒：${item.styleNote}
+              </div>
+              <ul style="margin:0 0 10px; padding-left:20px; font-size:0.86rem; color:#334155;">
+                ${item.prompts.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+
+              <div class="helper-chips">
+                <span style="font-size:0.76rem; color:var(--text-muted); align-self:center;">高級連接詞：</span>
+                ${["첫째,", "둘째,", "게다가", "반면에", "그러나", "따라서", "예를 들어", "이처럼", "~기 때문이다.", "~는 추세이다.", "~하는 태도가 바람직하다."].map(tok =>
+                  `<button class="helper-chip" onclick="insertTextAtCursor('we-area-${item.id}', '${tok} ')">${tok}</button>`
+                ).join("")}
+              </div>
+
+              <textarea id="we-area-${item.id}" class="ko-textarea" style="min-height:150px;" placeholder="請在此撰寫韓文短文（系統將即時統計 TOPIK 含空格字數並檢查語尾）..." oninput="handleEssayInput('${item.id}', ${item.lvl}, ${item.targetMin}, ${item.targetMax})">${draft}</textarea>
+
+              <div id="we-stats-${item.id}" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; font-size:0.84rem; font-weight:700;"></div>
+              <div id="we-lint-${item.id}"></div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                <button class="btn-secondary" onclick="speakKo(document.getElementById('we-area-${item.id}').value)">🔊 全文語音朗讀</button>
+                <button class="btn-secondary" onclick="copyEssayText('we-area-${item.id}')">📋 複製我的作文</button>
+                <button class="btn-primary" onclick="document.getElementById('we-ans-${item.id}').classList.remove('hidden'); completeWritingTask('${item.id}', 40);">📖 查看高分範文對照</button>
+              </div>
+
+              <div id="we-ans-${item.id}" class="model-reveal hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-weight:800; color:#065f46;">🏆 高分範文參考（含空格共 ${item.sampleEssay.length} 字）：</span>
+                  <button class="audio-btn small" onclick="speakKo('${item.sampleEssay.replace(/'/g, "\\'")}')">🔊</button>
+                </div>
+                <div style="background:#fff; padding:12px; border-radius:10px; font-size:0.94rem; line-height:1.75; font-weight:600;">
+                  ${item.sampleEssay}
+                </div>
+                <div style="font-size:0.84rem; color:#065f46; margin-top:8px;"><strong>中文參考翻譯：</strong>${item.sampleZh}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.forEach(item => handleEssayInput(item.id, item.lvl, item.targetMin, item.targetMax));
+      }
+
+      else if (writingMode === "templates") {
+        const list = WRITINGS.templates || [];
+        body.innerHTML = `
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+            寫作卡關時，直接套用以下韓文作文高分句型架構（點擊右側按鈕可聽發音或一鍵複製）：
+          </p>
+          <div class="cards-grid">
+            ${list.map((t, i) => `
+              <div class="word-card">
+                <div>
+                  <span class="topic-tag grammar">${t.category}</span>
+                  <div style="font-size:1.1rem; font-weight:800; margin:6px 0;">${t.ko}</div>
+                  <div style="font-size:0.88rem; color:var(--text-muted);">${t.zh}</div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn-secondary" style="flex:1;" onclick="speakKo('${t.ko.replace(/'/g, "\\'")}')">🔊 聽發音</button>
+                  <button class="btn-primary" style="flex:1;" onclick="navigator.clipboard.writeText('${t.ko.replace(/'/g, "\\'")}').then(()=>showToast('📋 已複製模板句型！'))">📋 複製句型</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function handleEssayInput(id, lvl, minLen, maxLen) {
+      const el = document.getElementById(`we-area-${id}`);
+      if (!el) return;
+      const text = el.value;
+      saveDraft(id, text);
+
+      const withSpaces = text.length;
+      const noSpaces = text.replace(/\s+/g, "").length;
+      const statsEl = document.getElementById(`we-stats-${id}`);
+      const lintEl = document.getElementById(`we-lint-${id}`);
+
+      const progressColor = withSpaces >= minLen ? "var(--success)" : "var(--primary)";
+      statsEl.innerHTML = `
+        <span style="color:${progressColor};">📊 TOPIK 稿紙字數（含空格）：${withSpaces} / ${minLen}~${maxLen} 字</span>
+        <span style="color:var(--text-muted);">純字數（不含空格）：${noSpaces} 字</span>
+      `;
+
+      if (!text.trim()) {
+        lintEl.innerHTML = "";
+        return;
+      }
+
+      // Smart Linter: detect spoken '-요' endings in Lv.3 formal essays
+      const spokenMatches = text.match(/[가-힣]+요[.!?]?/g);
+      if (lvl === 3 && spokenMatches && spokenMatches.length > 0) {
+        lintEl.innerHTML = `
+          <div class="linter-banner linter-warn">
+            ⚠️ 書面體體檢提醒：偵測到口語「-요」結尾（${spokenMatches.slice(0, 3).join(", ")}）。TOPIK 53/54 議論文建議改為書面基本階「-ㄴ다 / -는다 / -이다」以避免扣分！
+          </div>
+        `;
+      } else if (withSpaces >= minLen) {
+        lintEl.innerHTML = `
+          <div class="linter-banner linter-ok">
+            ✅ 語體與字數達標！文風一致且已達到目標字數門檻。
+          </div>
+        `;
+      } else {
+        lintEl.innerHTML = "";
+      }
+    }
+
+    function copyEssayText(elId) {
+      const val = document.getElementById(elId).value;
+      if (!val.trim()) { showToast("⚠️ 作文內容還是空的喔"); return; }
+      navigator.clipboard.writeText(val).then(() => showToast("📋 已複製你的韓文作文！"));
+    }
+
+    // ================= 7. HANGUL BUILDER =================
     function renderBuilder() {
       document.getElementById("choGrid").innerHTML = CHO_LIST.map((item, i) => `
         <button class="jamo-btn ${builderSel.cho === i ? "selected" : ""}" onclick="pickJamo('cho', ${i})">
@@ -871,23 +1191,16 @@
       document.getElementById("syllableExample").textContent = SYLLABLE_EXAMPLES[syllable] || "點擊上方按鈕聽聽看這個韓文字的標準發音！";
     }
 
-    function pickJamo(part, index) {
-      builderSel[part] = index;
-      renderBuilder();
-      speakBuiltSyllable();
-    }
-
+    function pickJamo(part, index) { builderSel[part] = index; renderBuilder(); speakBuiltSyllable(); }
     function speakBuiltSyllable() { speakKo(document.getElementById("builtSyllable").textContent); }
-
     function randomSyllable() {
       builderSel.cho = Math.floor(Math.random() * CHO_LIST.length);
       builderSel.jung = Math.floor(Math.random() * JUNG_LIST.length);
       builderSel.jong = Math.random() > 0.55 ? Math.floor(Math.random() * JONG_LIST.length) : 0;
-      renderBuilder();
-      speakBuiltSyllable();
+      renderBuilder(); speakBuiltSyllable();
     }
 
-    // ================= 7. MEMORY MATCH GAME =================
+    // ================= 8. MEMORY MATCH GAME =================
     let matchTiles = [], selectedTileIdx = null, matchCombo = 0, matchSeconds = 0, matchTimerInterval = null;
 
     function initMatchGame() {
@@ -927,9 +1240,7 @@
       if (tile.type === "ko") speakKo(tile.text);
 
       if (selectedTileIdx === null) {
-        selectedTileIdx = idx;
-        renderMatchGrid();
-        return;
+        selectedTileIdx = idx; renderMatchGrid(); return;
       }
 
       const first = matchTiles[selectedTileIdx];
@@ -965,14 +1276,10 @@
       }
     }
 
-    // ================= 8. QUIZ ENGINE (5 / 10 / 20 MARATHON) =================
+    // ================= 9. QUIZ ENGINE =================
     let quizList = [], quizIdx = 0, quizScore = 0, quizAnswered = false, builtChunks = [];
 
-    function setQuizLen(len) {
-      state.quizLength = len;
-      saveState();
-      startQuizSession();
-    }
+    function setQuizLen(len) { state.quizLength = len; saveState(); startQuizSession(); }
 
     function startQuizSession() {
       const totalQ = state.quizLength || 10;
@@ -980,7 +1287,7 @@
       const puzzles = [...(SENTENCE_PUZZLES[state.level] || [])].sort(() => Math.random() - 0.5);
       quizList = [];
 
-      const arrangeCount = Math.min(puzzles.length, Math.max(1, Math.floor(totalQ * 0.25)));
+      const arrangeCount = Math.min(puzzles.length, Math.max(1, Math.floor(totalQ * 0.3)));
       const wordCount = Math.min(lvlWords.length, totalQ - arrangeCount);
 
       lvlWords.slice(0, wordCount).forEach((w, i) => {
@@ -1004,8 +1311,7 @@
       });
 
       quizList.sort(() => Math.random() - 0.5);
-      quizIdx = 0;
-      quizScore = 0;
+      quizIdx = 0; quizScore = 0;
       renderQuizQuestion();
     }
 
@@ -1052,14 +1358,14 @@
           ${q.type === "listen" ? `
             <div style="background:var(--primary-soft); padding:18px; border-radius:14px; text-align:center; margin-bottom:16px;">
               <div style="font-weight:800; color:var(--primary); margin-bottom:8px;">🎧 聽力辨義：請點擊播放並選出正確意思</div>
-              <button class="btn-primary" onclick="speakKo('${q.word.ko.replace(/'/g, "\\'")}')">🔊 播放韓語發音 (R)</button>
+              <button class="btn-primary" onclick="speakWordField('${q.word.id}', 'ko')">🔊 播放韓語發音 (R)</button>
             </div>
           ` : `
             <div style="margin-bottom:16px;">
-              <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">請問這個韓文的意思是？</div>
+              <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">請問這個韓文單字／文法句型的意思是？</div>
               <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
-                <span style="font-size:1.8rem; font-weight:900;">${q.word.ko}</span>
-                <button class="audio-btn small" onclick="speakKo('${q.word.ko.replace(/'/g, "\\'")}')">🔊</button>
+                <span style="font-size:1.75rem; font-weight:900;">${q.word.ko}</span>
+                <button class="audio-btn small" onclick="speakWordField('${q.word.id}', 'ko')">🔊</button>
               </div>
             </div>
           `}
@@ -1094,6 +1400,7 @@
       document.getElementById("quizFeedback").innerHTML = `
         <div style="padding:12px; border-radius:12px; background:${isCorrect ? "var(--success-soft)" : "var(--danger-soft)"}; margin-bottom:12px; font-weight:700;">
           ${isCorrect ? "✅ 答對了！" : `❌ 正確答案是：${q.correctAnswer}`}（${q.word.ko}）
+          <div style="font-size:0.82rem; margin-top:4px; opacity:0.9;">${q.word.hint}</div>
         </div>
         <button class="btn-primary" style="width:100%;" onclick="nextQuizQuestion()">下一題 (Enter) →</button>
       `;
@@ -1107,9 +1414,9 @@
 
       container.innerHTML = headerHtml + `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="stat-chip">第 ${quizIdx + 1} / ${quizList.length} 題（語塊造句重組）</span>
+          <span class="stat-chip">第 ${quizIdx + 1} / ${quizList.length} 題（語塊造句寫作重組）</span>
         </div>
-        <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">請依序點擊下方韓文語塊，拼出這句話：</div>
+        <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">請依序點擊下方韓文語塊，拼出完整句子：</div>
         <div style="font-size:1.2rem; font-weight:800; margin:6px 0 14px;">「${q.zh}」</div>
 
         <div class="chunk-answer">
@@ -1118,7 +1425,7 @@
         </div>
 
         <div class="chunk-pool">
-          ${remaining.map(c => `<button class="chunk-chip" onclick="addChunk('${c.replace(/'/g, "\\'")}')">${c}</button>`).join("")}
+          ${remaining.map((c, i) => `<button class="chunk-chip" data-chunk="${c.replace(/"/g, "&quot;")}" onclick="addChunk(this.dataset.chunk)">${c}</button>`).join("")}
         </div>
 
         <div id="arrangeFeedback">
@@ -1127,18 +1434,8 @@
       `;
     }
 
-    function addChunk(c) {
-      if (quizAnswered) return;
-      builtChunks.push(c);
-      speakKo(c);
-      renderArrangeUI();
-    }
-
-    function removeChunk(idx) {
-      if (quizAnswered) return;
-      builtChunks.splice(idx, 1);
-      renderArrangeUI();
-    }
+    function addChunk(c) { if (!quizAnswered) { builtChunks.push(c); speakKo(c); renderArrangeUI(); } }
+    function removeChunk(idx) { if (!quizAnswered) { builtChunks.splice(idx, 1); renderArrangeUI(); } }
 
     function checkArrange() {
       if (quizAnswered) return;
@@ -1146,12 +1443,11 @@
       const q = quizList[quizIdx];
       const isCorrect = builtChunks.join(" ") === q.correctAnswer;
       speakKo(q.correctAnswer);
-
       if (isCorrect) { quizScore++; playTone("ok"); } else { playTone("err"); }
 
       document.getElementById("arrangeFeedback").innerHTML = `
         <div style="padding:12px; border-radius:12px; background:${isCorrect ? "var(--success-soft)" : "var(--danger-soft)"}; margin-bottom:12px; font-weight:700;">
-          ${isCorrect ? "✅ 語序完全正確！" : `❌ 正確語序為：${q.correctAnswer}`}
+          ${isCorrect ? "✅ 語序與文法接續完全正確！" : `❌ 正確語序為：${q.correctAnswer}`}
         </div>
         <button class="btn-primary" style="width:100%;" onclick="nextQuizQuestion()">下一題 (Enter) →</button>
       `;
@@ -1172,19 +1468,19 @@
       }
     });
 
-    // ================= 9. 30-SEC PLACEMENT TEST =================
+    // ================= 10. 30-SEC PLACEMENT TEST =================
     let placeIdx = 0, placeHits = 0;
 
     function renderPlacementIntro() {
       document.getElementById("placementBody").innerHTML = `
         <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0;">
-          你可以直接選擇想學的難度，或花 <strong>30 秒做 5 題快測</strong>，讓系統幫你自動分配最適合的起點！
+          你可以直接選擇想學的難度，或花 <strong>30 秒做 5 題快測</strong>，讓系統自動分配最適合的起點！
         </p>
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
           <button class="btn-primary" style="width:100%;" onclick="startPlacementTest()">⚡ 開始 30 秒程度快測（推薦）</button>
-          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(1)">🌱 直接選 <strong>Lv.1 零基礎入門</strong>（含台灣人諧音提示）</button>
-          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(2)">💬 直接選 <strong>Lv.2 基礎會話</strong>（實用句型與點餐購物）</button>
-          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(3)">🎬 直接選 <strong>Lv.3 韓劇進階</strong>（語氣詞、流行語與盲聽）</button>
+          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(1)">🌱 <strong>Lv.1 零基礎入門</strong>（含台灣人諧音提示）</button>
+          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(2)">💬 <strong>Lv.2 中級文法詞彙</strong>（核心文法、連接詞與寫作基礎）</button>
+          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(3)">🎓 <strong>Lv.3 高級寫作與韓劇</strong>（TOPIK 中高級文法、寫作與流行語）</button>
         </div>
       `;
     }
@@ -1209,7 +1505,7 @@
           <div style="text-align:center; padding:12px 0;">
             <div style="font-size:2.6rem;">🎯</div>
             <h3 style="margin:8px 0;">測驗完成！答對 ${placeHits} / 5 題</h3>
-            <p style="font-weight:700; color:var(--primary);">為你推薦：Lv.${assigned} ${assigned === 1 ? "零基礎入門" : assigned === 2 ? "基礎會話" : "韓劇進階"}</p>
+            <p style="font-weight:700; color:var(--primary);">為你推薦：Lv.${assigned} ${assigned === 1 ? "零基礎入門" : assigned === 2 ? "中級文法詞彙" : "高級寫作與韓劇"}</p>
             <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="closeModal('placementModal')">開始學習</button>
           </div>
         `;
@@ -1228,7 +1524,7 @@
       renderPlacementStep();
     }
 
-    // ================= 10. SYNC, SHARE & PWA =================
+    // ================= 11. SYNC, SHARE & PWA =================
     function openModal(id) {
       if (id === "placementModal") renderPlacementIntro();
       document.getElementById(id).classList.add("open");
@@ -1261,9 +1557,9 @@
     }
 
     function resetAllProgress() {
-      if (!confirm("確定要清空這台裝置的所有學習進度嗎？")) return;
+      if (!confirm("確定要清空這台裝置的所有學習進度與寫作草稿嗎？")) return;
       localStorage.removeItem(STORAGE_KEY);
-      state = { level: 1, xp: 0, mastered: [], showHints: true, blindMode: false, slowRate: false, quizLength: 10, onboarded: true };
+      state = { level: 1, xp: 0, mastered: [], writingDrafts: {}, writingCompleted: [], showHints: true, blindMode: false, slowRate: false, quizLength: 10, onboarded: true };
       saveState();
       renderLearnTab();
       closeModal("syncModal");
@@ -1273,7 +1569,8 @@
     function shareProgress() {
       const lvlWords = WORDS.filter(w => w.lvl === state.level);
       const doneInLvl = lvlWords.filter(w => state.mastered.includes(w.id)).length;
-      const summary = `🇰🇷【Hangul Lab 韓語學習打卡】\n目前等級：Lv.${state.level}\n累計經驗：${state.xp} XP\n本級單字：${doneInLvl} / ${lvlWords.length} 已掌握\n一起來挑戰吧！`;
+      const wDone = (state.writingCompleted || []).length;
+      const summary = `🇰🇷【Hangul Lab 韓語學習打卡】\n目前等級：Lv.${state.level}\n累計經驗：${state.xp} XP\n字彙文法：${doneInLvl} / ${lvlWords.length} 已掌握\n寫作特訓：完成 ${wDone} 題\n一起來挑戰吧！`;
       navigator.clipboard.writeText(summary).then(() => showToast("📤 已複製戰績卡片，可直接貼到 LINE 分享！"));
     }
 
@@ -1301,7 +1598,7 @@
       document.getElementById("app-manifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
     }
 
-    // ================= 11. INIT =================
+    // ================= 12. INIT =================
     loadState();
     setupPWA();
     updateDashboardUI();
