@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hangul Lab" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Hangul Lab 韓語實驗室</title>
+  <link id="app-icon" rel="apple-touch-icon" href="" />
+  <link id="app-manifest" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --sidebar-w: 268px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      display: none;
+    }
+
+    /* Mobile Top Header */
+    .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.primary {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: var(--primary);
+    }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    @media (min-width: 860px) {
+      body {
+        padding-bottom: 32px;
+      }
+      .mobile-header, .bottom-nav {
+        display: none;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 30;
+      }
+      .main-wrap {
+        margin-left: var(--sidebar-w);
+        padding: 28px 32px;
+        max-width: calc(100% - var(--sidebar-w));
+      }
+      .content-inner {
+        max-width: 1060px;
+        margin: 0 auto;
+      }
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .side-nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .side-nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .side-nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Status & Control Bar */
+    .top-dashboard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .level-tabs {
+      display: flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .lvl-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lvl-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-badge {
+      font-size: 0.76rem;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Filter & Helper Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topic-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .topic-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .topic-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .toggles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .toggle-btn.on {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: var(--primary);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .word-card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+
+    .word-card.mastered {
+      border-color: #a7f3d0;
+      background: linear-gradient(to bottom right, #ffffff, #f0fdf4);
+    }
+
+    .word-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ko-word {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .roman-text {
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .zh-meaning {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 6px;
+    }
+
+    .hint-box {
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .example-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+    }
+
+    .example-ko {
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .example-zh {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 3px;
+    }
+
+    .blind-blur {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .blind-blur.revealed {
+      filter: none;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .audio-btn {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.93);
+    }
+
+    .audio-btn.small {
+      width: 30px;
+      height: 30px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+    }
+
+    .master-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+    }
+
+    .master-btn.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Hangul Builder */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .syllable-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eef2ff, #f0f9ff);
+      border: 2px dashed #c7d2fe;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .big-syllable {
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .jamo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .jamo-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s;
+    }
+
+    .jamo-btn .char {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .jamo-btn .sound {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .jamo-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .jamo-btn.selected .sound {
+      color: #e0e7ff;
+    }
+
+    /* Memory Match Game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .match-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .match-tile {
+      min-height: 88px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+      box-shadow: var(--shadow);
+    }
+
+    .match-tile.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: scale(0.97);
+    }
+
+    .match-tile.matched {
+      border-color: #a7f3d0;
+      background: var(--success-soft);
+      color: var(--success);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .match-tile.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Quiz UI */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      transition: all 0.15s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #065f46;
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    .chunk-pool, .chunk-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 2px dashed var(--border);
+      margin-bottom: 12px;
+    }
+
+    .chunk-answer {
+      background: #f8fafc;
+      border-style: solid;
+      border-color: #cbd5e1;
+    }
+
+    .chunk-chip {
+      border: 1px solid #c7d2fe;
+      background: #fff;
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .close-btn {
+      border: none;
+      background: var(--surface-2);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    textarea.code-box {
+      width: 100%;
+      height: 92px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      resize: none;
+      margin: 8px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">已複製</div>
+
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-badge">한</div>
+        <div>
+          <div>Hangul Lab</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">韓語分級實驗室</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="side-nav-btn active" data-tab="learn" onclick="switchTab('learn')">
+          <span>🗺️</span> 闖關單字庫
+        </button>
+        <button class="side-nav-btn" data-tab="builder" onclick="switchTab('builder')">
+          <span>🧱</span> 韓文積木拼字
+        </button>
+        <button class="side-nav-btn" data-tab="match" onclick="switchTab('match')">
+          <span>🃏</span> 單字消消樂
+        </button>
+        <button class="side-nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+          <span>📝</span> 隨堂能力測驗
+        </button>
+      </nav>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="save-badge">💾 已自動存檔於本機</div>
+      <button class="pill-btn" style="width:100%; justify-content:center; padding:9px;" onclick="openModal('placementModal')">🎯 30秒程度快測</button>
+      <button class="pill-btn" style="width:100%; justify-content:center; padding:9px;" onclick="openSyncModal()">🔄 進度碼同步</button>
+      <button class="pill-btn primary" style="width:100%; justify-content:center; padding:9px;" onclick="shareProgress()">📤 複製今日戰績</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div class="brand">
+      <div class="brand-badge">한</div>
+      <span>Hangul Lab</span>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" onclick="openModal('placementModal')">🎯 快測</button>
+      <button class="pill-btn" onclick="openSyncModal()">💾 同步</button>
+      <button class="pill-btn primary" onclick="openModal('pwaModal')">📲 主畫面</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="content-inner">
+
+      <!-- Top Dashboard -->
+      <section class="top-dashboard">
+        <div class="level-tabs" id="levelTabs">
+          <button class="lvl-btn active" data-lvl="1" onclick="setLevel(1)">Lv.1 零基礎入門</button>
+          <button class="lvl-btn" data-lvl="2" onclick="setLevel(2)">Lv.2 基礎會話</button>
+          <button class="lvl-btn" data-lvl="3" onclick="setLevel(3)">Lv.3 韓劇進階</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-chip">⚡ <span id="xpCount">0</span> XP</div>
+          <div class="stat-chip">✅ 已掌握 <span id="masteredCount">0</span>/<span id="totalWordsCount">0</span></div>
+          <button class="pill-btn primary" onclick="shareProgress()" style="display:inline-flex;">📤 分享戰績</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: LEARN -->
+      <section id="tab-learn">
+        <div class="toolbar">
+          <div class="topic-pills" id="topicPills"></div>
+          <div class="toggles">
+            <button class="toggle-btn" id="speedToggle" onclick="toggleSpeed()">🐢 語速: 1.0x</button>
+            <button class="toggle-btn on" id="hintToggle" onclick="toggleHints()">💡 諧音提示: 開</button>
+            <button class="toggle-btn" id="blindToggle" onclick="toggleBlind()">🎧 盲聽模式: 關</button>
+          </div>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+
+      <!-- TAB 2: HANGUL BUILDER -->
+      <section id="tab-builder" class="hidden">
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem;">🧱 韓文積木造字原理</h2>
+              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-muted);">點選「子音 + 母音 (+ 收尾音)」，立刻組出韓文字並聽發音！</p>
+            </div>
+            <button class="toggle-btn" id="speedToggle2" onclick="toggleSpeed()">🐢 語速: 1.0x</button>
+          </div>
+
+          <div class="syllable-stage">
+            <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted);" id="syllableFormula">ㄱ (g/k) + ㅏ (a)</div>
+            <div class="big-syllable" id="builtSyllable">가</div>
+            <div style="font-size:1.05rem; font-weight:800; color:var(--text); margin-bottom:10px;" id="builtRoman">ga</div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-primary" onclick="speakBuiltSyllable()">🔊 聽這個字的發音</button>
+              <button class="btn-secondary" onclick="randomSyllable()">🎲 隨機組合</button>
+            </div>
+            <div id="syllableExample" style="margin-top:12px; font-size:0.86rem; color:#334155; font-weight:600;"></div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:800; font-size:0.9rem;">1. 選擇子音（初聲）</div>
+            <div class="jamo-grid" id="choGrid"></div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:800; font-size:0.9rem;">2. 選擇母音（中聲）</div>
+            <div class="jamo-grid" id="jungGrid"></div>
+          </div>
+
+          <div>
+            <div style="font-weight:800; font-size:0.9rem;">3. 選擇收尾音（終聲 / 選填）</div>
+            <div class="jamo-grid" id="jongGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MEMORY MATCH -->
+      <section id="tab-match" class="hidden">
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem;">🃏 單字配對消消樂（目前難度：Lv.<span id="matchLvlLabel">1</span>）</h2>
+              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-muted);">點選韓文與對應的中文意思進行消除，全部完成獲得 +30 XP！</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="stat-chip">⏱️ <span id="matchTimer">0</span>s</div>
+              <div class="stat-chip">🔥 連擊 <span id="matchCombo">0</span></div>
+              <button class="btn-secondary" onclick="initMatchGame()">🔄 重新洗牌</button>
+            </div>
+          </div>
+          <div class="match-grid" id="matchGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section id="tab-quiz" class="hidden">
+        <div class="panel-card" id="quizContainer"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="learn" onclick="switchTab('learn')">
+      <span class="nav-icon">🗺️</span>
+      <span>闖關學習</span>
+    </button>
+    <button class="nav-item" data-tab="builder" onclick="switchTab('builder')">
+      <span class="nav-icon">🧱</span>
+      <span>積木拼字</span>
+    </button>
+    <button class="nav-item" data-tab="match" onclick="switchTab('match')">
+      <span class="nav-icon">🃏</span>
+      <span>消消樂</span>
+    </button>
+    <button class="nav-item" data-tab="quiz" onclick="switchTab('quiz')">
+      <span class="nav-icon">📝</span>
+      <span>隨堂測驗</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: 30-Second Placement Test / Welcome -->
+  <div class="modal-backdrop" id="placementModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">🎯 選擇難度或 30 秒程度快測</h3>
+        <button class="close-btn" onclick="closeModal('placementModal')">✕</button>
+      </div>
+      <div id="placementBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Sync Save Code -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">💾 本機自動存檔 & 跨裝置同步</h3>
+        <button class="close-btn" onclick="closeModal('syncModal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+        網站託管在雲端，關機也不會消失，且每次操作都會<strong>自動保存在目前裝置的瀏覽器</strong>中（兩人手機各自獨立互不干擾）。若你想把自己的電腦進度同步到手機，可複製下方存檔碼：
+      </p>
+      <div style="font-weight:700; font-size:0.85rem;">📤 你的目前進度存檔碼：</div>
+      <textarea id="exportCodeBox" class="code-box" readonly></textarea>
+      <button class="btn-primary" style="width:100%; margin-bottom:16px;" onclick="copySaveCode()">📋 複製存檔碼</button>
+
+      <div style="font-weight:700; font-size:0.85rem;">📥 貼上其他裝置的存檔碼還原：</div>
+      <textarea id="importCodeBox" class="code-box" placeholder="將存檔碼貼在這裡..."></textarea>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-primary" style="flex:1;" onclick="importSaveCode()">✅ 套用進度</button>
+        <button class="btn-secondary" style="color:var(--danger);" onclick="resetAllProgress()">🗑️ 重置本機進度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PWA Add to Home Screen Guide -->
+  <div class="modal-backdrop" id="pwaModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">📲 加到手機主畫面（全螢幕常駐）</h3>
+        <button class="close-btn" onclick="closeModal('pwaModal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+        設定完成後，手機桌面會出現專屬圖示，點開沒有網址列、像原生 App 一樣順暢！
+      </p>
+      <div style="background:var(--surface-2); padding:14px; border-radius:14px; border:1px solid var(--border); margin-bottom:12px;">
+        <div style="font-weight:800; margin-bottom:6px;">🍎 iPhone (Safari 瀏覽器)</div>
+        <ol style="margin:0; padding-left:20px; font-size:0.86rem;">
+          <li>確認是用 <strong>Safari</strong> 開啟此網址（若在 LINE 裡打開，請先點右下角選單「用預設瀏覽器開啟」）。</li>
+          <li>點擊畫面最下方正中央的 <strong>「分享」按鈕（方框向上箭頭）</strong>。</li>
+          <li>往下滑找到並點選 <strong>「加入主畫面」</strong> → 右上角按「新增」。</li>
+        </ol>
+      </div>
+      <div style="background:var(--surface-2); padding:14px; border-radius:14px; border:1px solid var(--border);">
+        <div style="font-weight:800; margin-bottom:6px;">🤖 Android (Chrome 瀏覽器)</div>
+        <ol style="margin:0; padding-left:20px; font-size:0.86rem;">
+          <li>用 <strong>Chrome</strong> 開啟此網址。</li>
+          <li>點擊右上角的 <strong>「⋮」選單圖示</strong>。</li>
+          <li>點選 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong> 即可。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. CURRICULUM DATA =================
+    const WORDS = [
+      // Level 1: Zero-basis beginner
+      { id: '1-1', lvl: 1, topic: '日常禮貌', ko: '안녕하세요', roman: 'an-nyeong-ha-se-yo', zh: '你好（敬語）', hint: '諧音：安娘哈塞呦（見面萬用第一句）', exKo: '안녕하세요! 만나서 반갑습니다.', exZh: '你好！很高興見到你。' },
+      { id: '1-2', lvl: 1, topic: '日常禮貌', ko: '감사합니다', roman: 'gam-sa-ham-ni-da', zh: '謝謝（正式敬語）', hint: '諧音：康撒哈咪搭（比「고마워요」更禮貌）', exKo: '도와주셔서 정말 감사합니다.', exZh: '非常感謝您的幫忙。' },
+      { id: '1-3', lvl: 1, topic: '日常禮貌', ko: '죄송합니다', roman: 'joe-song-ham-ni-da', zh: '對不起 / 不好意思', hint: '諧音：崔松哈咪搭（借過或道歉都好用）', exKo: '늦어서 정말 죄송합니다.', exZh: '遲到了真的很抱歉。' },
+      { id: '1-4', lvl: 1, topic: '日常禮貌', ko: '네 / 아니요', roman: 'ne / a-ni-yo', zh: '是（好） / 不是', hint: '諧音：內（是） / 阿尼呦（不是）', exKo: '네, 알겠습니다. 아니요, 괜찮아요.', exZh: '好的，我知道了。不用了，沒關係。' },
+      { id: '1-5', lvl: 1, topic: '日常禮貌', ko: '잠시만요', roman: 'jam-si-man-nyo', zh: '請稍等一下 / 借過一下', hint: '諧音：嗆西滿呦（地鐵下車喊這句超實用）', exKo: '잠시만요, 좀 지나갈게요!', exZh: '不好意思借過一下！' },
+      { id: '1-6', lvl: 1, topic: '咖啡廳點餐', ko: '아이스 아메리카노', roman: 'a-i-seu a-me-ri-ka-no', zh: '冰美式咖啡', hint: '韓國人靈魂飲料，常簡稱「아아 (A-A)」', exKo: '아이스 아메리카노 한 잔 주세요.', exZh: '請給我一杯冰美式咖啡。' },
+      { id: '1-7', lvl: 1, topic: '咖啡廳點餐', ko: '이거 주세요', roman: 'i-geo ju-se-yo', zh: '請給我這個', hint: '諧音：以勾 啾塞呦（手指菜單必殺技）', exKo: '사장님, 이거 두 개 주세요.', exZh: '老闆，請給我兩個這個。' },
+      { id: '1-8', lvl: 1, topic: '咖啡廳點餐', ko: '얼마예요?', roman: 'eol-ma-ye-yo?', zh: '多少錢？', hint: '諧音：偶嘛耶呦？', exKo: '이 티셔츠는 얼마예요?', exZh: '這件 T 恤多少錢？' },
+      { id: '1-9', lvl: 1, topic: '咖啡廳點餐', ko: '맛있어요!', roman: 'ma-si-sseo-yo!', zh: '好好吃！', hint: '諧音：馬西搜呦！', exKo: '이 집 떡볶이 진짜 맛있어요!', exZh: '這家的辣炒年糕真的超好吃！' },
+      { id: '1-10', lvl: 1, topic: '旅遊救急', ko: '화장실 어디예요?', roman: 'hwa-jang-sil eo-di-ye-yo?', zh: '洗手間在哪裡？', hint: '諧音：花妝室 偶滴耶呦？（화장실=化妝室=廁所）', exKo: '실례지만 화장실 어디예요?', exZh: '請問洗手間在哪裡？' },
+      { id: '1-11', lvl: 1, topic: '旅遊救急', ko: '깎아 주세요', roman: 'kka-kka ju-se-yo', zh: '請算便宜一點', hint: '諧音：嘎嘎 啾塞呦（逛街殺價必備）', exKo: '많이 샀으니까 좀 깎아 주세요.', exZh: '因為買了很多，請算便宜一點吧。' },
+      { id: '1-12', lvl: 1, topic: '旅遊救急', ko: '사진 찍어 주세요', roman: 'sa-jin jji-geo ju-se-yo', zh: '請幫我拍照', hint: '諧音：撒進 機勾 啾塞呦', exKo: '저기요, 사진 좀 찍어 주세요!', exZh: '不好意思，請幫我們拍張照！' },
+
+      // Level 2: Practical Conversation & Grammar
+      { id: '2-1', lvl: 2, topic: '日常情緒', ko: '진짜요? / 대박!', roman: 'jin-jja-yo? / dae-bak!', zh: '真的嗎？ / 太猛了吧！', hint: '韓綜與日常對話出現率最高的情緒反應詞', exKo: '진짜요? 그거 완전 대박이네요!', exZh: '真的嗎？那真的太厲害了吧！' },
+      { id: '2-2', lvl: 2, topic: '日常情緒', ko: '피곤해 죽겠어요', roman: 'pi-gon-hae juk-ge-sseo-yo', zh: '累死了', hint: '文法「-아/어 죽겠다」表示「～得要命」', exKo: '오늘 야근해서 피곤해 죽겠어요.', exZh: '今天加班所以累得要命。' },
+      { id: '2-3', lvl: 2, topic: '日常情緒', ko: '수고했어요', roman: 'su-go-hae-sseo-yo', zh: '辛苦了', hint: '下班、運動完或對方幫忙後常說（對長輩用 수고하셨습니다）', exKo: '오늘 하루도 정말 수고했어요!', exZh: '今天一天也真的辛苦啦！' },
+      { id: '2-4', lvl: 2, topic: '日常情緒', ko: '보고 싶어요', roman: 'bo-go si-peo-yo', zh: '我想你 / 想見面', hint: '字面意思是「想看」，對戀人、朋友或寵物都能用', exKo: '요즘 바빠서 못 봤는데 너무 보고 싶어요.', exZh: '最近太忙沒見到面，好想你。' },
+      { id: '2-5', lvl: 2, topic: '實用句型', ko: '시간이 없어서 못 갔어요', roman: 'si-ga-ni eop-seo-seo mot ga-sseo-yo', zh: '因為沒時間所以沒去成', hint: '「-아서/어서」表原因，後面不可接命令句', exKo: '어제는 시간이 없어서 운동하러 못 갔어요.', exZh: '昨天因為沒時間所以沒能去運動。' },
+      { id: '2-6', lvl: 2, topic: '實用句型', ko: '같이 갈래요?', roman: 'ga-chi gal-lae-yo?', zh: '要一起去嗎？', hint: '「-(으)ㄹ래요?」用來親切詢問對方意願', exKo: '점심 먹으러 같이 갈래요?', exZh: '要一起去吃午餐嗎？' },
+      { id: '2-7', lvl: 2, topic: '實用句型', ko: '입어 봐도 돼요?', roman: 'i-beo bwa-do dwae-yo?', zh: '可以試穿看看嗎？', hint: '「-아/어 봐도 돼요?」＝「可以試著做～嗎？」', exKo: '이 코트 한 번 입어 봐도 돼요?', exZh: '這件大衣可以試穿看看嗎？' },
+      { id: '2-8', lvl: 2, topic: '實用句型', ko: '잘 지냈어요?', roman: 'jal ji-nae-sseo-yo?', zh: '過得好嗎？', hint: '久違見面時的標準問候語', exKo: '오랜만이에요! 그동안 잘 지냈어요?', exZh: '好久不見！這段時間過得好嗎？' },
+      { id: '2-9', lvl: 2, topic: '餐廳購物', ko: '덜 맵게 해 주세요', roman: 'deol maep-ge hae ju-se-yo', zh: '請幫我做微辣（不要太辣）', hint: '「덜」＝少一點；完全不辣則是「안 맵게」', exKo: '매운 걸 잘 못 먹어서 덜 맵게 해 주세요.', exZh: '我不太能吃辣，請幫我做小辣就好。' },
+      { id: '2-10', lvl: 2, topic: '餐廳購物', ko: '포장해 주세요', roman: 'po-jang-hae ju-se-yo', zh: '請幫我外帶', hint: '內用是「먹고 갈게요」，外帶是「포장해 주세요」', exKo: '남은 음식은 포장해 주세요.', exZh: '剩下的食物請幫我打包外帶。' },
+
+      // Level 3: K-drama Nuance & Idioms
+      { id: '3-1', lvl: 3, topic: '韓劇語氣詞', ko: '알잖아요', roman: 'al-ja-na-yo', zh: '你明明就知道嘛', hint: '「-잖아요」帶有「你也是知道的吧／理所當然」的撒嬌或提醒語氣', exKo: '제가 원래 아침잠이 많잖아요.', exZh: '你明明知道我本來就很愛睡懶覺嘛。' },
+      { id: '3-2', lvl: 3, topic: '韓劇語氣詞', ko: '비밀이거든요', roman: 'bi-mi-ri-geo-deun-nyo', zh: '因為這是秘密呀', hint: '「-거든요」用於向對方解釋理由（對方原本不知道的事）', exKo: '아직 말 못 해요, 비밀이거든요.', exZh: '現在還不能說，因為這是秘密嘛。' },
+      { id: '3-3', lvl: 3, topic: '韓劇語氣詞', ko: '어쩔 수 없죠', roman: 'eo-jjeol su eop-jyo', zh: '這也是沒辦法的事吧', hint: '無奈接受現況時的經典台詞，簡稱「어쩔 수 없다」', exKo: '비가 오니까 어쩔 수 없죠, 집에 있자.', exZh: '因為下雨也沒辦法囉，待在家吧。' },
+      { id: '3-4', lvl: 3, topic: '韓劇語氣詞', ko: '말도 안 돼!', roman: 'mal-do an dwae!', zh: '太扯了吧 / 怎麼可能！', hint: '字面是「連話都不成立」，聽到震驚消息時必喊', exKo: '벌써 월요일이라니, 말도 안 돼!', exZh: '居然已經星期一了，太扯了吧！' },
+      { id: '3-5', lvl: 3, topic: '道地流行語', ko: '눈치가 빠르다', roman: 'nun-chi-ga ppa-reu-da', zh: '很有眼力見 / 察言觀色很敏銳', hint: '韓國文化核心詞「눈치（眼色）」，反義是「눈치가 없다」', exKo: '그 친구는 눈치가 빨라서 분위기를 잘 맞춰요.', exZh: '那位朋友很有眼力見，很會配合氣氛。' },
+      { id: '3-6', lvl: 3, topic: '道地流行語', ko: '갑분싸', roman: 'gap-bun-ssa', zh: '氣氛突然冷掉（突然氣氛冷場）', hint: '「갑자기 분위기 싸해짐」的縮寫，類似台灣的「空氣突然安靜」', exKo: '농담을 했는데 아무도 안 웃어서 갑분싸 됐어요.', exZh: '講了個笑話結果沒人笑，瞬間冷場了。' },
+      { id: '3-7', lvl: 3, topic: '道地流行語', ko: '케미가 좋다', roman: 'ke-mi-ga jo-ta', zh: '默契很好 / CP 感十足', hint: '源自英文 Chemistry（化學反應），形容兩人相處或搭檔超合拍', exKo: '두 주인공이 케미가 좋아서 드라마가 재밌어요.', exZh: '兩位主角很有化學反應，所以這部劇很好看。' },
+      { id: '3-8', lvl: 3, topic: '進階慣用語', ko: '눈코 뜰 새 없이 바쁘다', roman: 'nun-ko tteul sae eop-si ba-ppeu-da', zh: '忙得不可開交', hint: '字面意思是「連睜開眼睛和鼻子的空檔都沒有」', exKo: '이번 주는 시험 기간이라 눈코 뜰 새 없이 바빠요.', exZh: '這週是考試週，忙得連喘口氣的時間都沒有。' },
+      { id: '3-9', lvl: 3, topic: '進階慣用語', ko: '부담 갖지 마세요', roman: 'bu-dam gat-jji ma-se-yo', zh: '請不要有壓力（別客氣）', hint: '送禮或邀請對方時非常體貼道地的說法', exKo: '작은 선물이니까 부담 갖지 마세요.', exZh: '只是點小禮物，請千萬別有壓力。' },
+      { id: '3-10', lvl: 3, topic: '進階慣用語', ko: '입이 무겁다', roman: 'i-bi mu-geop-da', zh: '口風很緊（守口如瓶）', hint: '字面是「嘴巴很重」，反義「입이 가볍다」則是指大嘴巴', exKo: '그 사람은 입이 무거워서 비밀을 믿고 말할 수 있어요.', exZh: '那個人口風很緊，可以放心地告訴他秘密。' }
+    ];
+
+    // Sentence Rearrangement Puzzles by Level
+    const SENTENCE_PUZZLES = {
+      1: [
+        { zh: '請給我一杯冰美式咖啡。', chunks: ['아이스 아메리카노', '한 잔', '주세요'], answer: '아이스 아메리카노 한 잔 주세요' },
+        { zh: '不好意思，洗手間在哪裡？', chunks: ['실례지만', '화장실', '어디예요?'], answer: '실례지만 화장실 어디예요?' },
+        { zh: '老闆，請算便宜一點吧。', chunks: ['사장님,', '좀', '깎아 주세요'], answer: '사장님, 좀 깎아 주세요' }
+      ],
+      2: [
+        { zh: '昨天因為沒時間所以沒能去。', chunks: ['어제는', '시간이 없어서', '못 갔어요'], answer: '어제는 시간이 없어서 못 갔어요' },
+        { zh: '要一起去吃午餐嗎？', chunks: ['점심', '먹으러', '같이 갈래요?'], answer: '점심 먹으러 같이 갈래요?' },
+        { zh: '我不太能吃辣，請做小辣就好。', chunks: ['매운 걸', '잘 못 먹어서', '덜 맵게 해 주세요'], answer: '매운 걸 잘 못 먹어서 덜 맵게 해 주세요' }
+      ],
+      3: [
+        { zh: '你明明知道我本來就很愛睡懶覺嘛。', chunks: ['제가 원래', '아침잠이', '많잖아요'], answer: '제가 원래 아침잠이 많잖아요' },
+        { zh: '這週是考試週，忙得不可開交。', chunks: ['이번 주는', '시험 기간이라', '눈코 뜰 새 없이 바빠요'], answer: '이번 주는 시험 기간이라 눈코 뜰 새 없이 바빠요' },
+        { zh: '只是點小禮物，請千萬別有壓力。', chunks: ['작은 선물이니까', '부담', '갖지 마세요'], answer: '작은 선물이니까 부담 갖지 마세요' }
+      ]
+    };
+
+    // 30-Second Placement Questions
+    const PLACEMENT_QUESTIONS = [
+      { q: '1/5 「안녕하세요」是什麼意思？', options: ['你好', '謝謝', '再見', '對不起'], ans: 0 },
+      { q: '2/5 在咖啡廳想點「請給我這個」，韓文怎麼說？', options: ['얼마예요?', '이거 주세요', '맛있어요', '잘 지냈어요'], ans: 1 },
+      { q: '3/5 句子「시간이 (____) 못 갔어요（因為沒時間沒去成）」括號內應填入？', options: ['없어서', '있지만', '먹으러', '가니까'], ans: 0 },
+      { q: '4/5 韓劇常聽到的「알잖아요」帶有什麼語氣？', options: ['命令對方快點做', '你明明就知道嘛（提醒/撒嬌）', '完全不知道', '第一次聽說'], ans: 1 },
+      { q: '5/5 韓國流行語「눈치가 빠르다」形容一個人怎麼樣？', options: ['走路很快', '很有眼力見、察言觀色很敏銳', '眼睛很大', '很容易生氣'], ans: 1 }
+    ];
+
+    // Hangul Builder Data (Mapped to exact Unicode indices)
+    const CHO_LIST = [
+      { char: 'ㄱ', idx: 0, sound: 'g / k' }, { char: 'ㄴ', idx: 2, sound: 'n' },
+      { char: 'ㄷ', idx: 3, sound: 'd / t' }, { char: 'ㄹ', idx: 5, sound: 'r / l' },
+      { char: 'ㅁ', idx: 6, sound: 'm' },     { char: 'ㅂ', idx: 7, sound: 'b / p' },
+      { char: 'ㅅ', idx: 9, sound: 's' },     { char: 'ㅇ', idx: 11, sound: '無聲' },
+      { char: 'ㅈ', idx: 12, sound: 'j' },    { char: 'ㅊ', idx: 14, sound: 'ch' },
+      { char: 'ㅋ', idx: 15, sound: 'k' },    { char: 'ㅌ', idx: 16, sound: 't' },
+      { char: 'ㅍ', idx: 17, sound: 'p' },    { char: 'ㅎ', idx: 18, sound: 'h' }
+    ];
+
+    const JUNG_LIST = [
+      { char: 'ㅏ', idx: 0, sound: 'a' },   { char: 'ㅑ', idx: 2, sound: 'ya' },
+      { char: 'ㅓ', idx: 4, sound: 'eo' },  { char: 'ㅕ', idx: 6, sound: 'yeo' },
+      { char: 'ㅗ', idx: 8, sound: 'o' },   { char: 'ㅛ', idx: 12, sound: 'yo' },
+      { char: 'ㅜ', idx: 13, sound: 'u' },  { char: 'ㅠ', idx: 17, sound: 'yu' },
+      { char: 'ㅡ', idx: 18, sound: 'eu' }, { char: 'ㅣ', idx: 20, sound: 'i' },
+      { char: 'ㅐ', idx: 1, sound: 'ae' },  { char: 'ㅔ', idx: 5, sound: 'e' }
+    ];
+
+    const JONG_LIST = [
+      { char: '無', idx: 0, sound: '無尾音' }, { char: 'ㄱ', idx: 1, sound: '-k' },
+      { char: 'ㄴ', idx: 4, sound: '-n' },     { char: 'ㄹ', idx: 8, sound: '-l' },
+      { char: 'ㅁ', idx: 16, sound: '-m' },    { char: 'ㅂ', idx: 17, sound: '-p' },
+      { char: 'ㅅ', idx: 19, sound: '-t' },    { char: 'ㅇ', idx: 21, sound: '-ng' }
+    ];
+
+    const SYLLABLE_EXAMPLES = {
+      '가': '單字聯想：가다 (ga-da) 去、가방 (ga-bang) 包包',
+      '나': '單字聯想：나 (na) 我、나라 (na-ra) 國家',
+      '다': '單字聯想：다 (da) 全部、다시 (da-si) 再次',
+      '마': '單字聯想：마음 (ma-eum) 心意、마시다 (ma-si-da) 喝',
+      '바': '單字聯想：바다 (ba-da) 大海、바나나 (ba-na-na) 香蕉',
+      '사': '單字聯想：사랑 (sa-rang) 愛、사과 (sa-gwa) 蘋果',
+      '아': '單字聯想：아이스 (a-i-seu) 冰、아이 (a-i) 小孩',
+      '자': '單字聯想：자다 (ja-da) 睡覺、자동차 (ja-dong-cha) 汽車',
+      '하': '單字聯想：하다 (ha-da) 做、하늘 (ha-neul) 天空',
+      '한': '單字聯想：한국 (han-guk) 韓國、한글 (han-geul) 韓文',
+      '김': '單字聯想：김치 (gim-chi) 泡菜、김밥 (gim-bap) 紫菜包飯',
+      '밥': '單字聯想：밥 (bap) 飯、비빔밥 (bi-bim-bap) 拌飯',
+      '물': '單字聯想：물 (mul) 水、물고기 (mul-go-gi) 魚'
+    };
+
+    // ================= 2. APP STATE & AUTO-SAVE =================
+    const STORAGE_KEY = 'hangul_lab_state_v1';
+    let state = {
+      level: 1,
+      xp: 0,
+      mastered: [],
+      showHints: true,
+      blindMode: false,
+      slowRate: false,
+      onboarded: false
+    };
+
+    let currentTab = 'learn';
+    let selectedTopic = '全部';
+    let builderSel = { cho: 0, jung: 0, jong: 0 };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.warn('Failed to load state', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Failed to save state', e);
+      }
+      updateDashboardUI();
+    }
+
+    // ================= 3. AUDIO & SOUND EFFECTS =================
+    function speakKo(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️ 目前瀏覽器不支援語音，請改用 Safari 或 Chrome 開啟');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.rate = state.slowRate ? 0.65 : 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const koVoice = voices.find(v => v.lang.includes('ko'));
+      if (koVoice) utter.voice = koVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playTone(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'ok') {
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } else {
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(180, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // ================= 4. NAVIGATION & CONTROLS =================
+    function switchTab(tab) {
+      currentTab = tab;
+      ['learn', 'builder', 'match', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+
+      if (tab === 'match') initMatchGame();
+      if (tab === 'quiz') startQuizSession();
+    }
+
+    function setLevel(lvl) {
+      state.level = lvl;
+      selectedTopic = '全部';
+      saveState();
+      renderLearnTab();
+      if (currentTab === 'match') initMatchGame();
+      if (currentTab === 'quiz') startQuizSession();
+    }
+
+    function toggleSpeed() {
+      state.slowRate = !state.slowRate;
+      saveState();
+      showToast(state.slowRate ? '🐢 已切換為 0.65x 慢速跟讀' : '⚡ 已切換為 1.0x 正常語速');
+    }
+
+    function toggleHints() {
+      state.showHints = !state.showHints;
+      saveState();
+      renderLearnTab();
+    }
+
+    function toggleBlind() {
+      state.blindMode = !state.blindMode;
+      saveState();
+      renderLearnTab();
+      if (state.blindMode) showToast('🎧 盲聽模式已開啟：先聽發音，點擊模糊區即可揭曉');
+    }
+
+    function updateDashboardUI() {
+      document.querySelectorAll('#levelTabs .lvl-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.lvl) === state.level);
+      });
+      document.getElementById('xpCount').textContent = state.xp;
+      const lvlWords = WORDS.filter(w => w.lvl === state.level);
+      const doneInLvl = lvlWords.filter(w => state.mastered.includes(w.id)).length;
+      document.getElementById('masteredCount').textContent = doneInLvl;
+      document.getElementById('totalWordsCount').textContent = lvlWords.length;
+
+      const speedText = state.slowRate ? '🐢 語速: 0.65x' : '⚡ 語速: 1.0x';
+      document.getElementById('speedToggle').textContent = speedText;
+      document.getElementById('speedToggle2').textContent = speedText;
+      document.getElementById('speedToggle').classList.toggle('on', state.slowRate);
+      document.getElementById('speedToggle2').classList.toggle('on', state.slowRate);
+
+      const hintBtn = document.getElementById('hintToggle');
+      hintBtn.textContent = state.showHints ? '💡 諧音提示: 開' : '💡 諧音提示: 關';
+      hintBtn.classList.toggle('on', state.showHints);
+
+      const blindBtn = document.getElementById('blindToggle');
+      blindBtn.textContent = state.blindMode ? '🎧 盲聽模式: 開' : '🎧 盲聽模式: 關';
+      blindBtn.classList.toggle('on', state.blindMode);
+    }
+
+    // ================= 5. LEARN TAB =================
+    function renderLearnTab() {
+      const lvlWords = WORDS.filter(w => w.lvl === state.level);
+      const topics = ['全部', ...new Set(lvlWords.map(w => w.topic))];
+
+      const pillsEl = document.getElementById('topicPills');
+      pillsEl.innerHTML = topics.map(t => `
+        <button class="topic-pill ${selectedTopic === t ? 'active' : ''}" onclick="selectTopic('${t}')">${t}</button>
+      `).join('');
+
+      const filtered = selectedTopic === '全部' ? lvlWords : lvlWords.filter(w => w.topic === selectedTopic);
+      const grid = document.getElementById('cardsGrid');
+
+      grid.innerHTML = filtered.map(w => {
+        const isDone = state.mastered.includes(w.id);
+        const blurClass = state.blindMode ? 'blind-blur' : '';
+        return `
+          <div class="word-card ${isDone ? 'mastered' : ''}">
+            <div>
+              <div class="word-top">
+                <div onclick="this.querySelectorAll('.blind-blur').forEach(el=>el.classList.toggle('revealed'))">
+                  <div class="ko-word ${blurClass}">${w.ko}</div>
+                  <div class="roman-text ${blurClass}">${w.roman}</div>
+                  <div class="zh-meaning">${w.zh}</div>
+                </div>
+                <button class="audio-btn" title="聽單字發音" onclick="speakKo('${w.ko.replace(/'/g, "\\'")}')">🔊</button>
+              </div>
+
+              ${state.showHints ? `<div class="hint-box" style="margin-top:10px;">${w.hint}</div>` : ''}
+
+              <div class="example-box" style="margin-top:10px;">
+                <div class="example-ko">
+                  <span class="${blurClass}" onclick="this.classList.toggle('revealed')">${w.exKo}</span>
+                  <button class="audio-btn small" title="聽例句發音" onclick="speakKo('${w.exKo.replace(/'/g, "\\'")}')">🔊</button>
+                </div>
+                <div class="example-zh">${w.exZh}</div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="master-btn ${isDone ? 'done' : ''}" onclick="toggleMaster('${w.id}')">
+                ${isDone ? '✅ 已學會 (+10 XP)' : '⬜ 標記為已學會'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectTopic(t) {
+      selectedTopic = t;
+      renderLearnTab();
+    }
+
+    function toggleMaster(id) {
+      const idx = state.mastered.indexOf(id);
+      if (idx === -1) {
+        state.mastered.push(id);
+        state.xp += 10;
+        playTone('ok');
+        showToast('🎉 學會新單字！+10 XP');
+      } else {
+        state.mastered.splice(idx, 1);
+        state.xp = Math.max(0, state.xp - 10);
+      }
+      saveState();
+      renderLearnTab();
+    }
+
+    // ================= 6. HANGUL BUILDER =================
+    function renderBuilder() {
+      const choEl = document.getElementById('choGrid');
+      const jungEl = document.getElementById('jungGrid');
+      const jongEl = document.getElementById('jongGrid');
+
+      choEl.innerHTML = CHO_LIST.map((item, i) => `
+        <button class="jamo-btn ${builderSel.cho === i ? 'selected' : ''}" onclick="pickJamo('cho', ${i})">
+          <span class="char">${item.char}</span>
+          <span class="sound">${item.sound}</span>
+        </button>
+      `).join('');
+
+      jungEl.innerHTML = JUNG_LIST.map((item, i) => `
+        <button class="jamo-btn ${builderSel.jung === i ? 'selected' : ''}" onclick="pickJamo('jung', ${i})">
+          <span class="char">${item.char}</span>
+          <span class="sound">${item.sound}</span>
+        </button>
+      `).join('');
+
+      jongEl.innerHTML = JONG_LIST.map((item, i) => `
+        <button class="jamo-btn ${builderSel.jong === i ? 'selected' : ''}" onclick="pickJamo('jong', ${i})">
+          <span class="char">${item.char}</span>
+          <span class="sound">${item.sound}</span>
+        </button>
+      `).join('');
+
+      const c = CHO_LIST[builderSel.cho];
+      const v = JUNG_LIST[builderSel.jung];
+      const f = JONG_LIST[builderSel.jong];
+      const code = 0xAC00 + (c.idx * 21 + v.idx) * 28 + f.idx;
+      const syllable = String.fromCharCode(code);
+
+      document.getElementById('builtSyllable').textContent = syllable;
+      document.getElementById('syllableFormula').textContent = f.idx === 0
+        ? `${c.char} (${c.sound}) + ${v.char} (${v.sound})`
+        : `${c.char} (${c.sound}) + ${v.char} (${v.sound}) + ${f.char} (${f.sound})`;
+
+      const cRom = c.char === 'ㅇ' ? '' : c.sound.split(' ')[0];
+      const fRom = f.idx === 0 ? '' : f.sound.replace('-', '');
+      document.getElementById('builtRoman').textContent = `${cRom}${v.sound}${fRom}`;
+      document.getElementById('syllableExample').textContent = SYLLABLE_EXAMPLES[syllable] || '點擊上方按鈕聽聽看這個韓文字的標準發音！';
+    }
+
+    function pickJamo(part, index) {
+      builderSel[part] = index;
+      renderBuilder();
+      speakBuiltSyllable();
+    }
+
+    function speakBuiltSyllable() {
+      const syl = document.getElementById('builtSyllable').textContent;
+      speakKo(syl);
+    }
+
+    function randomSyllable() {
+      builderSel.cho = Math.floor(Math.random() * CHO_LIST.length);
+      builderSel.jung = Math.floor(Math.random() * JUNG_LIST.length);
+      builderSel.jong = Math.random() > 0.55 ? Math.floor(Math.random() * JONG_LIST.length) : 0;
+      renderBuilder();
+      speakBuiltSyllable();
+    }
+
+    // ================= 7. MEMORY MATCH GAME =================
+    let matchTiles = [];
+    let selectedTileIdx = null;
+    let matchCombo = 0;
+    let matchSeconds = 0;
+    let matchTimerInterval = null;
+
+    function initMatchGame() {
+      clearInterval(matchTimerInterval);
+      matchSeconds = 0;
+      matchCombo = 0;
+      selectedTileIdx = null;
+      document.getElementById('matchLvlLabel').textContent = state.level;
+      document.getElementById('matchTimer').textContent = '0';
+      document.getElementById('matchCombo').textContent = '0';
+
+      const pool = [...WORDS.filter(w => w.lvl === state.level)].sort(() => Math.random() - 0.5).slice(0, 6);
+      const cards = [];
+      pool.forEach(w => {
+        cards.push({ pairId: w.id, text: w.ko, type: 'ko', matched: false });
+        cards.push({ pairId: w.id, text: w.zh, type: 'zh', matched: false });
+      });
+      matchTiles = cards.sort(() => Math.random() - 0.5);
+
+      matchTimerInterval = setInterval(() => {
+        matchSeconds++;
+        const el = document.getElementById('matchTimer');
+        if (el) el.textContent = matchSeconds;
+      }, 1000);
+
+      renderMatchGrid();
+    }
+
+    function renderMatchGrid() {
+      const grid = document.getElementById('matchGrid');
+      grid.innerHTML = matchTiles.map((tile, idx) => `
+        <div class="match-tile ${tile.matched ? 'matched' : ''} ${selectedTileIdx === idx ? 'selected' : ''}"
+             id="tile-${idx}" onclick="clickMatchTile(${idx})">
+          ${tile.text}
+        </div>
+      `).join('');
+    }
+
+    function clickMatchTile(idx) {
+      const tile = matchTiles[idx];
+      if (tile.matched || selectedTileIdx === idx) return;
+
+      if (tile.type === 'ko') speakKo(tile.text);
+
+      if (selectedTileIdx === null) {
+        selectedTileIdx = idx;
+        renderMatchGrid();
+        return;
+      }
+
+      const first = matchTiles[selectedTileIdx];
+      const firstIdx = selectedTileIdx;
+      selectedTileIdx = null;
+
+      if (first.pairId === tile.pairId && first.type !== tile.type) {
+        first.matched = true;
+        tile.matched = true;
+        matchCombo++;
+        document.getElementById('matchCombo').textContent = matchCombo;
+        playTone('ok');
+        renderMatchGrid();
+
+        if (matchTiles.every(t => t.matched)) {
+          clearInterval(matchTimerInterval);
+          state.xp += 30;
+          saveState();
+          showToast(`🏆 全部配對完成（耗時 ${matchSeconds} 秒）！獲得 +30 XP`);
+        }
+      } else {
+        matchCombo = 0;
+        document.getElementById('matchCombo').textContent = '0';
+        playTone('err');
+        renderMatchGrid();
+        const el1 = document.getElementById(`tile-${firstIdx}`);
+        const el2 = document.getElementById(`tile-${idx}`);
+        if (el1) el1.classList.add('wrong');
+        if (el2) el2.classList.add('wrong');
+        setTimeout(() => {
+          if (el1) el1.classList.remove('wrong');
+          if (el2) el2.classList.remove('wrong');
+        }, 450);
+      }
+    }
+
+    // ================= 8. QUIZ ENGINE =================
+    let quizList = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let builtChunks = [];
+
+    function startQuizSession() {
+      const lvlWords = [...WORDS.filter(w => w.lvl === state.level)].sort(() => Math.random() - 0.5);
+      const puzzles = SENTENCE_PUZZLES[state.level] || [];
+      quizList = [];
+
+      // 3 Multiple choice (including 1 listening)
+      lvlWords.slice(0, 3).forEach((w, i) => {
+        const distractors = WORDS.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.zh);
+        const options = [w.zh, ...distractors].sort(() => Math.random() - 0.5);
+        quizList.push({
+          type: i === 1 ? 'listen' : 'choice',
+          word: w,
+          options,
+          correctAnswer: w.zh
+        });
+      });
+
+      // 2 Sentence Rearrangement Puzzles
+      puzzles.slice(0, 2).forEach(p => {
+        quizList.push({
+          type: 'arrange',
+          zh: p.zh,
+          chunks: [...p.chunks].sort(() => Math.random() - 0.5),
+          correctAnswer: p.answer
+        });
+      });
+
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quizContainer');
+      if (quizIdx >= quizList.length) {
+        const earned = quizScore * 15;
+        state.xp += earned;
+        saveState();
+        container.innerHTML = `
+          <div style="text-align:center; padding:24px 12px;">
+            <div style="font-size:3rem;">🎉</div>
+            <h2 style="margin:8px 0;">Lv.${state.level} 隨堂測驗完成！</h2>
+            <p style="font-size:1.05rem; font-weight:700; color:var(--primary);">答對 ${quizScore} / ${quizList.length} 題，獲得 +${earned} XP</p>
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+              <button class="btn-primary" onclick="startQuizSession()">🔄 再測一輪</button>
+              <button class="btn-secondary" onclick="shareProgress()">📤 分享戰績</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      quizAnswered = false;
+      const q = quizList[quizIdx];
+
+      if (q.type === 'choice' || q.type === 'listen') {
+        if (q.type === 'listen') setTimeout(() => speakKo(q.word.ko), 200);
+        container.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="stat-chip">第 ${quizIdx + 1} / ${quizList.length} 題（Lv.${state.level}）</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">電腦快捷鍵：1-4 作答 / R 重聽</span>
+          </div>
+
+          ${q.type === 'listen' ? `
+            <div style="background:var(--primary-soft); padding:18px; border-radius:14px; text-align:center; margin-bottom:16px;">
+              <div style="font-weight:800; color:var(--primary); margin-bottom:8px;">🎧 聽力辨義：請點擊播放並選出正確意思</div>
+              <button class="btn-primary" onclick="speakKo('${q.word.ko.replace(/'/g, "\\'")}')">🔊 播放韓語發音 (R)</button>
+            </div>
+          ` : `
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">請問這個韓文的意思是？</div>
+              <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                <span style="font-size:1.8rem; font-weight:900;">${q.word.ko}</span>
+                <button class="audio-btn small" onclick="speakKo('${q.word.ko.replace(/'/g, "\\'")}')">🔊</button>
+              </div>
+            </div>
+          `}
+
+          <div id="quizOptions">
+            ${q.options.map((opt, idx) => `
+              <button class="quiz-option" data-opt-idx="${idx}" onclick="submitChoice(${idx})">
+                <span>${idx + 1}. ${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizFeedback" style="margin-top:12px;"></div>
+        `;
+      } else if (q.type === 'arrange') {
+        builtChunks = [];
+        renderArrangeUI();
+      }
+    }
+
+    function submitChoice(optIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizList[quizIdx];
+      const chosen = q.options[optIdx];
+      const isCorrect = chosen === q.correctAnswer;
+      if (isCorrect) {
+        quizScore++;
+        playTone('ok');
+      } else {
+        playTone('err');
+      }
+
+      document.querySelectorAll('#quizOptions .quiz-option').forEach((btn, i) => {
+        btn.disabled = true;
+        if (q.options[i] === q.correctAnswer) btn.classList.add('correct');
+        else if (i === optIdx && !isCorrect) btn.classList.add('incorrect');
+      });
+
+      document.getElementById('quizFeedback').innerHTML = `
+        <div style="padding:12px; border-radius:12px; background:${isCorrect ? 'var(--success-soft)' : 'var(--danger-soft)'}; margin-bottom:12px; font-weight:700;">
+          ${isCorrect ? '✅ 答對了！' : `❌ 正確答案是：${q.correctAnswer}`}（${q.word.ko}）
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="nextQuizQuestion()">下一題 (Enter) →</button>
+      `;
+    }
+
+    function renderArrangeUI() {
+      const q = quizList[quizIdx];
+      const remaining = q.chunks.filter(c => !builtChunks.includes(c));
+      const container = document.getElementById('quizContainer');
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="stat-chip">第 ${quizIdx + 1} / ${quizList.length} 題（語塊造句重組）</span>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">請依序點擊下方韓文語塊，拼出這句話：</div>
+        <div style="font-size:1.2rem; font-weight:800; margin:6px 0 14px;">「${q.zh}」</div>
+
+        <div class="chunk-answer">
+          ${builtChunks.length === 0 ? '<span style="color:#94a3b8; font-size:0.86rem;">點擊下方語塊組成句子...</span>' :
+            builtChunks.map((c, idx) => `<button class="chunk-chip" onclick="removeChunk(${idx})">${c}</button>`).join('')}
+        </div>
+
+        <div class="chunk-pool">
+          ${remaining.map(c => `<button class="chunk-chip" onclick="addChunk('${c.replace(/'/g, "\\'")}')">${c}</button>`).join('')}
+        </div>
+
+        <div id="arrangeFeedback">
+          <button class="btn-primary" style="width:100%;" ${builtChunks.length !== q.chunks.length ? 'disabled' : ''} onclick="checkArrange()">✅ 送出檢查</button>
+        </div>
+      `;
+    }
+
+    function addChunk(c) {
+      if (quizAnswered) return;
+      builtChunks.push(c);
+      speakKo(c);
+      renderArrangeUI();
+    }
+
+    function removeChunk(idx) {
+      if (quizAnswered) return;
+      builtChunks.splice(idx, 1);
+      renderArrangeUI();
+    }
+
+    function checkArrange() {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizList[quizIdx];
+      const userAns = builtChunks.join(' ');
+      const isCorrect = userAns === q.correctAnswer;
+      speakKo(q.correctAnswer);
+
+      if (isCorrect) {
+        quizScore++;
+        playTone('ok');
+      } else {
+        playTone('err');
+      }
+
+      document.getElementById('arrangeFeedback').innerHTML = `
+        <div style="padding:12px; border-radius:12px; background:${isCorrect ? 'var(--success-soft)' : 'var(--danger-soft)'}; margin-bottom:12px; font-weight:700;">
+          ${isCorrect ? '✅ 語序完全正確！' : `❌ 正確語序為：${q.correctAnswer}`}
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="nextQuizQuestion()">下一題 (Enter) →</button>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      quizIdx++;
+      renderQuizQuestion();
+    }
+
+    // Desktop Keyboard Shortcuts for Quiz
+    document.addEventListener('keydown', (e) => {
+      if (currentTab !== 'quiz') return;
+      const q = quizList[quizIdx];
+      if (!q) return;
+      if (['1', '2', '3', '4'].includes(e.key) && !quizAnswered && (q.type === 'choice' || q.type === 'listen')) {
+        submitChoice(Number(e.key) - 1);
+      } else if (e.key.toLowerCase() === 'r' && q.word) {
+        speakKo(q.word.ko);
+      } else if (e.key === 'Enter' && quizAnswered) {
+        nextQuizQuestion();
+      }
+    });
+
+    // ================= 9. 30-SEC PLACEMENT TEST =================
+    let placeIdx = 0;
+    let placeHits = 0;
+
+    function renderPlacementIntro() {
+      document.getElementById('placementBody').innerHTML = `
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0;">
+          你可以直接選擇想學的難度，或花 <strong>30 秒做 5 題快測</strong>，讓系統幫你自動分配最適合的起點！
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+          <button class="btn-primary" style="width:100%;" onclick="startPlacementTest()">⚡ 開始 30 秒程度快測（推薦）</button>
+          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(1)">🌱 直接選 <strong>Lv.1 零基礎入門</strong>（含台灣人諧音提示）</button>
+          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(2)">💬 直接選 <strong>Lv.2 基礎會話</strong>（實用句型與點餐購物）</button>
+          <button class="btn-secondary" style="width:100%; text-align:left;" onclick="chooseDirectLevel(3)">🎬 直接選 <strong>Lv.3 韓劇進階</strong>（語氣詞、流行語與盲聽）</button>
+        </div>
+      `;
+    }
+
+    function chooseDirectLevel(lvl) {
+      state.onboarded = true;
+      setLevel(lvl);
+      closeModal('placementModal');
+      showToast(`已設定為 Lv.${lvl}，開始學習吧！`);
+    }
+
+    function startPlacementTest() {
+      placeIdx = 0;
+      placeHits = 0;
+      renderPlacementStep();
+    }
+
+    function renderPlacementStep() {
+      if (placeIdx >= PLACEMENT_QUESTIONS.length) {
+        let assigned = 1;
+        if (placeHits >= 4) assigned = 3;
+        else if (placeHits >= 2) assigned = 2;
+
+        state.onboarded = true;
+        setLevel(assigned);
+
+        document.getElementById('placementBody').innerHTML = `
+          <div style="text-align:center; padding:12px 0;">
+            <div style="font-size:2.6rem;">🎯</div>
+            <h3 style="margin:8px 0;">測驗完成！答對 ${placeHits} / 5 題</h3>
+            <p style="font-weight:700; color:var(--primary);">為你推薦：Lv.${assigned} ${assigned === 1 ? '零基礎入門' : assigned === 2 ? '基礎會話' : '韓劇進階'}</p>
+            <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="closeModal('placementModal')">開始學習</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = PLACEMENT_QUESTIONS[placeIdx];
+      document.getElementById('placementBody').innerHTML = `
+        <div style="font-weight:800; margin-bottom:12px;">${item.q}</div>
+        ${item.options.map((opt, idx) => `
+          <button class="quiz-option" onclick="answerPlacement(${idx})">${opt}</button>
+        `).join('')}
+      `;
+    }
+
+    function answerPlacement(idx) {
+      if (idx === PLACEMENT_QUESTIONS[placeIdx].ans) placeHits++;
+      placeIdx++;
+      renderPlacementStep();
+    }
+
+    // ================= 10. SYNC, SHARE & PWA =================
+    function openModal(id) {
+      if (id === 'placementModal') renderPlacementIntro();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openSyncModal() {
+      const code = btoa(encodeURIComponent(JSON.stringify(state)));
+      document.getElementById('exportCodeBox').value = code;
+      document.getElementById('importCodeBox').value = '';
+      openModal('syncModal');
+    }
+
+    function copySaveCode() {
+      const code = document.getElementById('exportCodeBox').value;
+      navigator.clipboard.writeText(code).then(() => showToast('📋 存檔碼已複製！'));
+    }
+
+    function importSaveCode() {
+      const raw = document.getElementById('importCodeBox').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(atob(raw)));
+        state = { ...state, ...parsed };
+        saveState();
+        renderLearnTab();
+        closeModal('syncModal');
+        showToast('✅ 進度已成功還原！');
+      } catch (e) {
+        showToast('❌ 存檔碼格式不正確，請確認有完整複製');
+      }
+    }
+
+    function resetAllProgress() {
+      if (!confirm('確定要清空這台裝置的所有學習進度嗎？')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = { level: 1, xp: 0, mastered: [], showHints: true, blindMode: false, slowRate: false, onboarded: true };
+      saveState();
+      renderLearnTab();
+      closeModal('syncModal');
+      showToast('🗑️ 已重置本機進度');
+    }
+
+    function shareProgress() {
+      const lvlWords = WORDS.filter(w => w.lvl === state.level);
+      const doneInLvl = lvlWords.filter(w => state.mastered.includes(w.id)).length;
+      const summary = `🇰🇷【Hangul Lab 韓語學習打卡】\n目前等級：Lv.${state.level}\n累計經驗：${state.xp} XP\n本級單字：${doneInLvl} / ${lvlWords.length} 已掌握\n一起來挑戰吧！`;
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast('📤 已複製戰績卡片，可直接貼到 LINE 分享！');
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><rect width="180" height="180" rx="40" fill="url(#g)"/><text x="90" y="118" font-size="88" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">한</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+      document.getElementById('app-icon').href = iconUrl;
+
+      const manifest = {
+        name: 'Hangul Lab 韓語實驗室',
+        short_name: 'Hangul Lab',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#f4f6fb',
+        theme_color: '#4f46e5',
+        icons: [{ src: iconUrl, sizes: '180x180', type: 'image/svg+xml' }]
+      };
+      document.getElementById('app-manifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    }
+
+    // ================= 11. INIT =================
+    loadState();
+    setupPWA();
+    updateDashboardUI();
+    renderLearnTab();
+    renderBuilder();
+
+    if (!state.onboarded) {
+      openModal('placementModal');
+    }
+  </script>
+</body>
+</html>
